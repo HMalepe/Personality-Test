@@ -31,7 +31,7 @@ export const questions: Question[] = [
     options: [
       { letter: "a", text: "Cheer them up first, the fix can wait", energy: "amber" },
       { letter: "b", text: "Just listen — they'll ask if they want advice", energy: "sage" },
-      { letter: "c", text: "Ask questions until you understand why they haven't already fixed it", energy: "slate" },
+      { letter: "c", text: "Ask questions until you fully understand the situation before reacting", energy: "slate" },
       { letter: "d", text: "Tell them the fix — gently, but you say it", energy: "ember" },
     ],
   },
@@ -99,7 +99,7 @@ export const questions: Question[] = [
     id: 9,
     prompt: "In a group project or plan gone slightly sideways, you naturally end up...",
     options: [
-      { letter: "a", text: "Taking charge, whether or not that was the plan", energy: "ember" },
+      { letter: "a", text: "Taking charge and getting the group back on track", energy: "ember" },
       { letter: "b", text: "Keeping morale up while everyone figures it out", energy: "amber" },
       { letter: "c", text: "Making sure nobody's being left out or steamrolled", energy: "sage" },
       { letter: "d", text: "Quietly working out what actually went wrong", energy: "slate" },
@@ -112,7 +112,7 @@ export const questions: Question[] = [
       { letter: "a", text: "Being around people who make you laugh", energy: "amber" },
       { letter: "b", text: "A quiet, safe space with someone you love", energy: "sage" },
       { letter: "c", text: "Complete solitude — no input, no requests", energy: "slate" },
-      { letter: "d", text: "Rest is boring — you recharge by doing, not stopping", energy: "ember" },
+      { letter: "d", text: "You recharge by doing — stopping doesn't actually rest you", energy: "ember" },
     ],
   },
   {
@@ -140,7 +140,7 @@ export const questions: Question[] = [
     prompt: "Your text messages, honestly, tend to be...",
     options: [
       { letter: "a", text: "Short. You say the thing and move on", energy: "ember" },
-      { letter: "b", text: "Long, expressive, probably too many emojis", energy: "amber" },
+      { letter: "b", text: "Long and expressive — you'd rather over-communicate than leave something unsaid", energy: "amber" },
       { letter: "c", text: "Warm — you check in on people without being asked", energy: "sage" },
       { letter: "d", text: "Precise — you reread before you send", energy: "slate" },
     ],
@@ -180,9 +180,9 @@ export const questions: Question[] = [
     prompt: "What's your actual relationship with a to-do list or plan?",
     options: [
       { letter: "a", text: "You make one and attack it — checking boxes feels good", energy: "ember" },
-      { letter: "b", text: "You make one and abandon it the moment something more fun comes up", energy: "amber" },
+      { letter: "b", text: "You make one, but you'll happily drop it the moment something more fun comes up", energy: "amber" },
       { letter: "c", text: "You keep one mostly for other people's sake — you'll drop it to help someone", energy: "sage" },
-      { letter: "d", text: "You keep a detailed one and it genuinely stresses you to deviate from it", energy: "slate" },
+      { letter: "d", text: "You keep a detailed one and you follow it precisely — deviating from it needs a good reason", energy: "slate" },
     ],
   },
   {
@@ -231,7 +231,7 @@ export const questions: Question[] = [
     options: [
       { letter: "a", text: "Thrilled — spontaneity is your favourite thing", energy: "amber" },
       { letter: "b", text: "Touched that they thought of it, even if you're a little nervous", energy: "sage" },
-      { letter: "c", text: "A little anxious — you'd want at least a day to mentally prepare", energy: "slate" },
+      { letter: "c", text: "You'd want a day's notice to get properly ready for it — then you're all in", energy: "slate" },
       { letter: "d", text: "Excited, as long as you get to help plan the itinerary", energy: "ember" },
     ],
   },
