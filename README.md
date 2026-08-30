@@ -1,11 +1,20 @@
 # Energy Compass
 
 A 25-question personality quiz built on the four-colour-energy model (rewritten here as
-**Ember / Amber / Sage / Slate**). Built for one specific person to take, ending in a
-small radial "compass" chart of her results.
+**Ember / Amber / Sage / Slate**), a modern skin on the DISC behavioral-style tradition
+that traces back to William Moulton Marston's 1928 *Emotions of Normal People*. Built for
+one specific person to take, ending in a small radial "compass" chart of her results.
 
-Next.js 14 (App Router) + TypeScript + Tailwind CSS. No backend, no database — everything
-runs client-side and nothing is stored or sent anywhere.
+Each question is answered twice — which option is **most** like you, and which is
+**least** like you — the same forced-choice ("ipsative") format real DISC instruments use.
+It cuts down on flattery bias, since you can't just rate every option highly; you have to
+trade off. The full research lineage and disclaimer are written out in
+`data/methodology.ts` and shown in-app under "Where this comes from" / "How this was
+scored".
+
+Next.js 14 (App Router) + TypeScript + Tailwind CSS + Framer Motion for the transitions.
+No backend, no database — everything runs client-side and nothing is stored or sent
+anywhere.
 
 ## Run it locally
 
@@ -27,14 +36,22 @@ components/
   ProgressBar.tsx      — the thin progress bar during the quiz
   EnergyCompass.tsx   — the SVG radial chart on the results screen
 data/
-  questions.ts         — all 25 questions + answer options + scoring map
+  questions.ts         — all 25 questions + answer options
   energies.ts           — name/colour/copy for each of the four energies
+  methodology.ts        — the research lineage + scoring explanation shown in-app
 ```
 
 ## Editing the questions
 
-Everything content-wise lives in `data/questions.ts` and `data/energies.ts` — no need to
-touch any component code to change wording, add a question, or rewrite the results copy.
+Everything content-wise lives in `data/questions.ts`, `data/energies.ts`, and
+`data/methodology.ts` — no need to touch any component code to change wording, add a
+question, or rewrite the results copy.
+
+## Scoring
+
+For each question, a "most like you" pick adds +1 to that option's energy and a "least
+like you" pick subtracts 1. Net score per energy can range from -25 to +25 across the
+full quiz; the results page ranks all four and shows the top two in detail.
 
 ## Push to GitHub
 

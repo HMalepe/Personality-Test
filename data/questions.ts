@@ -1,10 +1,15 @@
 export type Energy = "ember" | "amber" | "sage" | "slate";
+export type Letter = "a" | "b" | "c" | "d";
 
 export interface Question {
   id: number;
   prompt: string;
-  options: { letter: "a" | "b" | "c" | "d"; text: string; energy: Energy }[];
+  options: { letter: Letter; text: string; energy: Energy }[];
 }
+
+// Each question is answered twice: which option is MOST like you, and which
+// is LEAST like you (from the remaining three). This forced-choice, ipsative
+// format is the same one real DISC instruments use — see data/methodology.ts.
 
 // a = Ember (Fiery Red)   b = Amber (Sunshine Yellow)
 // c = Sage (Earth Green)  d = Slate (Cool Blue)

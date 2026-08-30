@@ -17,7 +17,8 @@ const workSans = Work_Sans({
 
 export const metadata: Metadata = {
   title: "Energy Compass",
-  description: "A quiet, honest quiz about how you move through the world.",
+  description:
+    "A 25-question, forced-choice personality quiz rooted in the DISC behavioral-style tradition — a quiet, honest look at how you move through the world.",
 };
 
 export default function RootLayout({
