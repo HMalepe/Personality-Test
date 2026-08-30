@@ -275,29 +275,43 @@ export default function Home() {
             <EnergyCompass scores={scores} totalQuestions={questions.length} />
 
             <div className="w-full flex flex-col gap-2 -mt-2">
-              {ranked.map((energyKey) => {
+              {ranked.map((energyKey, i) => {
                 const value = scores[energyKey];
                 const pct = Math.round(((value + questions.length) / (2 * questions.length)) * 100);
                 return (
-                  <div key={energyKey} className="flex items-center gap-3 text-left">
+                  <motion.div
+                    key={energyKey}
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.4, delay: 0.9 + i * 0.08 }}
+                    className="flex items-center gap-3 text-left"
+                  >
                     <span className="text-xs font-body w-14 shrink-0" style={{ color: energies[energyKey].hex }}>
                       {energies[energyKey].name}
                     </span>
                     <div className="flex-1 h-2 bg-surface2 rounded-full overflow-hidden">
-                      <div
-                        className="h-full rounded-full transition-all duration-700 ease-out"
-                        style={{ width: `${pct}%`, backgroundColor: energies[energyKey].hex }}
+                      <motion.div
+                        className="h-full rounded-full"
+                        style={{ backgroundColor: energies[energyKey].hex }}
+                        initial={{ width: "0%" }}
+                        animate={{ width: `${pct}%` }}
+                        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.95 + i * 0.08 }}
                       />
                     </div>
                     <span className="text-xs text-muted font-body w-8 text-right">
                       {value > 0 ? `+${value}` : value}
                     </span>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
 
-            <div className="w-full flex flex-col gap-4">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 1.5 }}
+              className="w-full flex flex-col gap-4"
+            >
               {[top, second].map((energyKey) => (
                 <div key={energyKey} className="text-left bg-surface border border-surface2 rounded-xl p-5">
                   <div className="flex items-center gap-2 mb-2">
@@ -313,12 +327,17 @@ export default function Home() {
                   <p className="font-body text-muted text-sm leading-relaxed italic">{energies[energyKey].inLove}</p>
                 </div>
               ))}
-            </div>
+            </motion.div>
 
-            <div className="w-full flex flex-col items-center gap-4">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 1.8 }}
+              className="w-full flex flex-col items-center gap-4"
+            >
               <span className="text-xs uppercase tracking-widest text-muted font-body">Save or share it</span>
               <ShareCard name={name} ranked={ranked} scores={scores} totalQuestions={questions.length} />
-            </div>
+            </motion.div>
 
             <button
               onClick={() => setShowMethod((v) => !v)}

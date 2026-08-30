@@ -15,10 +15,23 @@ const workSans = Work_Sans({
   variable: "--font-work-sans",
 });
 
+const siteUrl = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Energy Compass",
   description:
     "A 25-question, forced-choice personality quiz rooted in the DISC behavioral-style tradition — a quiet, honest look at how you move through the world.",
+  openGraph: {
+    title: "Energy Compass",
+    description: "A forced-choice quiz in the DISC behavioral-style tradition. Twenty-five questions, no wrong answers.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Energy Compass",
+    description: "A forced-choice quiz in the DISC behavioral-style tradition. Twenty-five questions, no wrong answers.",
+  },
 };
 
 export default function RootLayout({
