@@ -7,6 +7,7 @@ import { energies } from "@/data/energies";
 import { methodology } from "@/data/methodology";
 import ProgressBar from "@/components/ProgressBar";
 import EnergyCompass from "@/components/EnergyCompass";
+import ShareCard from "@/components/ShareCard";
 
 type Stage = "intro" | "quiz" | "results";
 
@@ -312,6 +313,11 @@ export default function Home() {
                   <p className="font-body text-muted text-sm leading-relaxed italic">{energies[energyKey].inLove}</p>
                 </div>
               ))}
+            </div>
+
+            <div className="w-full flex flex-col items-center gap-4">
+              <span className="text-xs uppercase tracking-widest text-muted font-body">Save or share it</span>
+              <ShareCard name={name} ranked={ranked} scores={scores} totalQuestions={questions.length} />
             </div>
 
             <button
