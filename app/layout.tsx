@@ -34,14 +34,27 @@ export const metadata: Metadata = {
   },
 };
 
+const themeInitScript = `
+  try {
+    var t = localStorage.getItem('energy-compass-theme');
+    document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+  } catch (e) {}
+`;
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${workSans.variable}`}>
-      <body className="font-body bg-dusk-gradient min-h-screen">
+    <html lang="en" className={`${fraunces.variable} ${workSans.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="font-body min-h-screen" suppressHydrationWarning>
+        <div className="aurora" aria-hidden>
+          <span />
+        </div>
         {children}
       </body>
     </html>
